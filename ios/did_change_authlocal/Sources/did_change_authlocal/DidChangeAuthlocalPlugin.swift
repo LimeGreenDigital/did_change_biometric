@@ -31,7 +31,11 @@ import LocalAuthentication
 ///
 /// Uses `distinctUntilChanged`-style filtering on the native side so Dart
 /// only receives events when the actual status changes.
-public class DidChangeAuthlocalPlugin: NSObject, FlutterPlugin {
+#if SWIFT_PACKAGE
+// CocoaPods exposes this name through the Objective-C registrar.
+@objc(DidChangeAuthlocalPlugin)
+#endif
+public class SwiftDidChangeAuthlocalPlugin: NSObject, FlutterPlugin {
 
     // ═══════════════════════════════════════════════════════════════════
     // Properties
@@ -48,7 +52,7 @@ public class DidChangeAuthlocalPlugin: NSObject, FlutterPlugin {
     // ═══════════════════════════════════════════════════════════════════
 
     public static func register(with registrar: FlutterPluginRegistrar) {
-        let instance = DidChangeAuthlocalPlugin()
+        let instance = SwiftDidChangeAuthlocalPlugin()
 
         // MethodChannel — one-shot API
         let methodChannel = FlutterMethodChannel(

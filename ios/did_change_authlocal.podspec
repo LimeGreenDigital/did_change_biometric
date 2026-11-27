@@ -14,7 +14,7 @@ changed on the device. Helps protect against unauthorized biometric enrollment.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Thong Vo' => 'thongvo109@gmail.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'did_change_authlocal/Sources/did_change_authlocal/**/*.swift'
+  s.source_files = 'Classes/**/*.{h,m}', 'did_change_authlocal/Sources/did_change_authlocal/**/*.swift'
   s.dependency 'Flutter'
   s.platform = :ios, '12.0'
 
